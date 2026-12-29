@@ -6,6 +6,7 @@ import {
 } from "@/app/actions/auth";
 import { Msg, Submit, useForm } from "./ui";
 import { PRO_CATEGORIES } from "@/lib/pro";
+import { PhoneInput } from "./PhoneInput";
 
 export function LoginForm({ next }: { next?: string }) {
   const { state: s, onSubmit: a, pending } = useForm(loginAction);
@@ -46,7 +47,7 @@ export function RegisterForm({ next, agent }: { next?: string; agent?: boolean }
         <p className="text-xs text-slate-500 sm:col-span-6">Limit 2 players per household.</p>
       </fieldset>
 
-      <div><label className="label">Mobile phone</label><input name="phone" type="tel" required autoComplete="tel" placeholder="(555) 555-5555" className="input" /></div>
+      <div><label className="label">Mobile phone</label><PhoneInput required /></div>
       <div className="space-y-2 rounded-lg bg-slate-50 p-3 text-sm">
         <label className="flex items-start gap-2"><input type="checkbox" name="smsConsent" required className="mt-1" /> <span>I agree to receive text messages from <b>www.PriceRealEstateRight.com</b> and from our affiliates. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
         <label className="flex items-start gap-2"><input type="checkbox" name="smsGameAlerts" className="mt-1" /> <span><span className="text-slate-500">(Optional)</span> Text me when new games start every week and with updates on the games I play.</span></label>
@@ -122,7 +123,7 @@ export function ProfileForm({ u }: { u: ProfileU }) {
       <div className="grid gap-3 sm:grid-cols-2">
         <div><label className="label">First name</label><input name="firstName" defaultValue={u.firstName} required className="input" /></div>
         <div><label className="label">Last name</label><input name="lastName" defaultValue={u.lastName} required className="input" /></div>
-        <div className="sm:col-span-2"><label className="label">Mobile phone</label><input name="phone" type="tel" defaultValue={u.phone ?? ""} className="input" /></div>
+        <div className="sm:col-span-2"><label className="label">Mobile phone</label><PhoneInput defaultValue={u.phone} /></div>
       </div>
       <div className="space-y-1 text-sm">
         <label className="flex items-center gap-2"><input type="checkbox" name="marketingOptIn" defaultChecked={u.marketingOptIn} /> Email me news, new-game alerts and promotions</label>

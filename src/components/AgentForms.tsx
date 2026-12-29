@@ -4,6 +4,7 @@ import type { AgentProfile } from "@/db/schema";
 import { useState } from "react";
 import { Msg, Submit, useForm } from "./ui";
 import { PRO_CATEGORIES } from "@/lib/pro";
+import { PhoneInput } from "./PhoneInput";
 
 export function AgentProfileForm({ p, defaultName }: { p: AgentProfile | null; defaultName: string }) {
   const { state: s, onSubmit: a, pending } = useForm(saveAgentProfileAction);
@@ -21,7 +22,7 @@ export function AgentProfileForm({ p, defaultName }: { p: AgentProfile | null; d
       {isAgent ? <div><label className="label">Brokerage city</label><input name="companyCity" defaultValue={p?.companyCity ?? ""} className="input" /></div> : <div />}
       <div><label className="label">State</label><input name="licenseState" defaultValue={p?.licenseState ?? ""} maxLength={2} placeholder="TX" className="input uppercase" /></div>
       <div><label className="label">License #</label><input name="licenseNumber" defaultValue={p?.licenseNumber ?? ""} className="input" /></div>
-      <div><label className="label">Phone</label><input name="phone" defaultValue={p?.phone ?? ""} className="input" /></div>
+      <div><label className="label">Phone</label><PhoneInput defaultValue={p?.phone} /></div>
       <div><label className="label">Your page / website</label><input name="website" defaultValue={p?.website ?? ""} placeholder="www.linktr.ee/yourname" className="input" /></div>
       {isAgent && <label className="flex items-center gap-2 text-sm sm:col-span-2"><input type="checkbox" name="brokerageLeaderboard" defaultChecked={p?.brokerageLeaderboard ?? false} /> Include my brokerage on the Brokerage Leaderboard</label>}
       <div className="sm:col-span-2"><label className="label">Short bio (neighborhood expertise, negotiation tips…)</label><textarea name="bio" rows={3} defaultValue={p?.bio ?? ""} className="input" /></div>

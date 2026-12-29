@@ -6,6 +6,7 @@ import {
 } from "@/app/actions/admin";
 import { Msg, Submit, useForm } from "./ui";
 import { PRO_CATEGORIES } from "@/lib/pro";
+import { PhoneInput } from "./PhoneInput";
 
 type GameDefaults = Record<string, string | number | boolean | null | undefined>;
 
@@ -163,7 +164,7 @@ export function ListingAgentForm({ p }: { p?: Record<string, string | null> }) {
       </div>
       <div><label className="label">Brokerage / company</label><input name="brokerage" defaultValue={v("brokerage")} required className="input" /></div>
       <div className="grid grid-cols-3 gap-3"><div className="col-span-2"><label className="label">City</label><input name="companyCity" defaultValue={v("companyCity")} className="input" /></div><div><label className="label">State</label><input name="licenseState" maxLength={2} defaultValue={v("licenseState")} className="input uppercase" /></div></div>
-      <div><label className="label">Phone</label><input name="phone" defaultValue={v("phone")} className="input" /></div>
+      <div><label className="label">Phone</label><PhoneInput defaultValue={v("phone") as string} /></div>
       <div><label className="label">Email</label><input name="email" type="email" defaultValue={v("email")} className="input" /></div>
       <div><label className="label">Their page / website</label><input name="website" defaultValue={v("website")} placeholder="www.linktr.ee/name" className="input" /></div>
       <div><label className="label">Photo URL</label><input name="photoUrl" defaultValue={v("photoUrl")} placeholder="https://…" className="input" /></div>
@@ -208,7 +209,7 @@ export function SmsTestForm() {
   return (
     <form onSubmit={onSubmit} className="space-y-3">
       <input type="hidden" name="op" value="test" />
-      <div><label className="label">Your mobile number</label><input name="phone" type="tel" required className="input max-w-xs" placeholder="(555) 123-4567" /></div>
+      <div><label className="label">Your mobile number</label><PhoneInput required className="input max-w-xs" /></div>
       <Msg state={s} />
       <Submit pending={pending} className="btn-outline" pendingText="Sending…">Send test text</Submit>
     </form>
