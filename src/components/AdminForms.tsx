@@ -192,7 +192,7 @@ export function MarketingForm({ address, optedIn }: { address: string; optedIn: 
       <div><label className="label">Message</label><textarea name="message" required rows={8} className="input" placeholder={"This week's games are open...\n\nLeave a blank line between paragraphs."} /><p className="mt-1 text-xs text-slate-500">Each email starts with &quot;Hi &lt;first name&gt;,&quot; automatically. Blank lines make new paragraphs.</p></div>
       <div className="grid gap-4 sm:grid-cols-2">
         <div><label className="label">Button text (optional)</label><input name="ctaLabel" className="input" placeholder="Play this week's games" /></div>
-        <div><label className="label">Button link (optional)</label><input name="ctaUrl" type="url" className="input" placeholder="https://www.pricerealestateright.com" /></div>
+        <div><label className="label">Button link (optional)</label><input name="ctaUrl" type="url" className="input" placeholder="https://www.pricerealestateright.games" /></div>
       </div>
       <div><label className="label">Business mailing address (required by law in every promotional email)</label><textarea name="mailingAddress" required rows={2} defaultValue={address} className="input" placeholder={"PriceRealEstateRight LLC\n123 Main St, Austin, TX 78701"} /></div>
       <Msg state={s} />

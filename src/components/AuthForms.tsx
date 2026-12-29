@@ -49,7 +49,7 @@ export function RegisterForm({ next, agent }: { next?: string; agent?: boolean }
 
       <div><label className="label">Mobile phone</label><PhoneInput required /></div>
       <div className="space-y-2 rounded-lg bg-slate-50 p-3 text-sm">
-        <label className="flex items-start gap-2"><input type="checkbox" name="smsConsent" required className="mt-1" /> <span>I agree to receive text messages from <b>www.PriceRealEstateRight.com</b> and from our affiliates. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
+        <label className="flex items-start gap-2"><input type="checkbox" name="smsConsent" required className="mt-1" /> <span>I agree to receive text messages from <b>www.PriceRealEstateRight.games</b> and from our affiliates. Msg &amp; data rates may apply. Reply STOP to opt out.</span></label>
         <label className="flex items-start gap-2"><input type="checkbox" name="smsGameAlerts" className="mt-1" /> <span><span className="text-slate-500">(Optional)</span> Text me when new games start every week and with updates on the games I play.</span></label>
         <label className="flex items-start gap-2"><input type="checkbox" name="smsWinNotify" className="mt-1" /> <span><span className="text-slate-500">(Optional)</span> Please notify me via text/call when I win!</span></label>
       </div>

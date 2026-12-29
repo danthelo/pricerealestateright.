@@ -12,7 +12,7 @@ export function Logo() {
     <span className="flex items-center gap-2">
       <LogoMark />
       <span className="text-lg font-extrabold tracking-tight text-white sm:text-xl">
-        PriceRealEstate<span className="text-green-400">Right</span><span className="text-slate-300">.com</span>
+        PriceRealEstate<span className="text-green-400">Right</span><span className="text-slate-300">.games</span>
       </span>
     </span>
   );

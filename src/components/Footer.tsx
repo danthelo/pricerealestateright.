@@ -7,7 +7,7 @@ export function Footer() {
     <footer className="mt-16 bg-navy-950 text-slate-300">
       <div className="container-x grid gap-8 py-10 text-sm sm:grid-cols-3">
         <div>
-          <div className="flex items-center gap-2 font-bold text-white"><LogoMark className="h-7 w-7" /> PriceRealEstateRight.com</div>
+          <div className="flex items-center gap-2 font-bold text-white"><LogoMark className="h-7 w-7" /> PriceRealEstateRight.games</div>
           <p className="mt-3 text-slate-400">Guess the final sale price of homes under contract. Closest guess wins a $100 Vanilla gift card every game, and the best player of the year wins $1,000.</p>
         </div>
         <div className="space-y-2">
@@ -24,7 +24,7 @@ export function Footer() {
         </div>
       </div>
       <div className="border-t border-white/10 py-4 text-center text-xs text-slate-500">
-        © {new Date().getFullYear()} PriceRealEstateRight.com · No purchase necessary · Listing data deemed reliable but not guaranteed
+        © {new Date().getFullYear()} PriceRealEstateRight.games · No purchase necessary · Listing data deemed reliable but not guaranteed
       </div>
     </footer>
   );
