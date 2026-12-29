@@ -7,6 +7,7 @@ import bcrypt from "bcryptjs";
 import { eq } from "drizzle-orm";
 import { db, schema } from "../src/db";
 import { fromZonedTime, toZonedTime } from "date-fns-tz";
+import { householdKey } from "../src/lib/household";
 
 const DEMO = process.argv.includes("--demo");
 const LOCAL_PHOTOS = process.env.SEED_LOCAL_PHOTOS; // e.g. "/api/files/demo" for offline testing
@@ -29,6 +30,16 @@ async function main() {
   if (existing) await db.update(schema.users).set({ role: "ADMIN", passwordHash: hash }).where(eq(schema.users.id, existing.id));
   else await db.insert(schema.users).values({ email, passwordHash: hash, firstName: "Site", lastName: "Admin", role: "ADMIN" });
   console.log(`✔ Admin ready: ${email}`);
+
+  // Keep every player's household key up to date with the current address-matching rules
+  const withAddr = await db.select({ id: schema.users.id, a1: schema.users.addressLine1, a2: schema.users.addressLine2, zip: schema.users.zip, hh: schema.users.householdKey }).from(schema.users);
+  let fixed = 0;
+  for (const u of withAddr) {
+    if (!u.a1 || !u.zip) continue;
+    const key = householdKey(u.a1, u.a2, u.zip);
+    if (key !== u.hh) { await db.update(schema.users).set({ householdKey: key }).where(eq(schema.users.id, u.id)); fixed++; }
+  }
+  if (fixed) console.log(`✔ Updated household keys for ${fixed} player(s)`);
   if (!DEMO) return;
 
   const day = 864e5, now = Date.now();
