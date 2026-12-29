@@ -8,6 +8,7 @@ import { db, schema } from "@/db";
 import { requireAdmin } from "@/lib/auth";
 import { announceOpenGames, closeGame } from "@/lib/game";
 import { sendSms, smsConfigured, toE164 } from "@/lib/sms";
+import { formatPhone, isValidUSPhone } from "@/lib/phone";
 import { saveSettings, DEFAULT_SETTINGS, setTextSetting } from "@/lib/settings";
 import { sendMarketingEmail } from "@/lib/email";
 import { isProCategory, normalizeUrl } from "@/lib/pro";
@@ -237,7 +238,9 @@ export async function saveListingAgentAction(_: FormState, fd: FormData): Promis
   const p = z.object({
     id: z.string().optional(),
     displayName: z.string().trim().min(2).max(80), brokerage: z.string().trim().min(2).max(120),
-    phone: z.string().trim().max(30).optional(), email: z.string().trim().email().optional().or(z.literal("")),
+    phone: z.string().trim().max(20, "Enter a valid 10-digit phone number").optional()
+      .refine((v) => !v || isValidUSPhone(v), "Enter a valid 10-digit US phone number, e.g. (555) 555-5555")
+      .transform((v) => (v ? formatPhone(v) : v)), email: z.string().trim().email().optional().or(z.literal("")),
     website: z.string().trim().max(200).optional(), bio: z.string().trim().max(1000).optional(),
     photoUrl: z.string().trim().max(500).optional(),
     category: z.string().optional(), companyCity: z.string().trim().max(80).optional(), licenseState: z.string().trim().max(2).optional(),

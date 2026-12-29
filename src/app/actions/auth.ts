@@ -10,6 +10,7 @@ import {
 import { sendPasswordResetEmail, sendWelcomeEmail } from "@/lib/email";
 import { getSettings } from "@/lib/settings";
 import { householdKey } from "@/lib/household";
+import { formatPhone, isValidUSPhone } from "@/lib/phone";
 import { isProCategory, type ProCategory } from "@/lib/pro";
 
 export type FormState = { error?: string; ok?: string } | undefined;
@@ -25,8 +26,8 @@ const registerSchema = z.object({
   lastName: z.string().trim().min(1, "Last name is required").max(60),
   email: z.string().trim().toLowerCase().email("Enter a valid email"),
   password,
-  phone: z.string().trim().min(1, "Phone number is required").max(30)
-    .refine((v) => v.replace(/\D/g, "").length >= 10, "Enter a valid phone number"),
+  phone: z.string().trim().min(1, "Phone number is required").max(20, "Enter a valid 10-digit phone number")
+    .refine(isValidUSPhone, "Enter a valid 10-digit US phone number, e.g. (555) 555-5555").transform(formatPhone),
   addressLine1: z.string().trim().min(3, "Street address is required").max(120),
   addressLine2: z.string().trim().max(60).optional(),
   city: z.string().trim().min(2, "City is required").max(80),
@@ -155,7 +156,9 @@ export async function resetPasswordAction(_: FormState, fd: FormData): Promise<F
 const profileSchema = z.object({
   firstName: z.string().trim().min(1).max(60),
   lastName: z.string().trim().min(1).max(60),
-  phone: z.string().trim().max(30).optional(),
+  phone: z.string().trim().max(20, "Enter a valid 10-digit phone number").optional()
+    .refine((v) => !v || isValidUSPhone(v), "Enter a valid 10-digit US phone number, e.g. (555) 555-5555")
+    .transform((v) => (v ? formatPhone(v) : v)),
   marketingOptIn: z.literal("on").optional(),
   smsConsent: z.literal("on").optional(),
   smsGameAlerts: z.literal("on").optional(),

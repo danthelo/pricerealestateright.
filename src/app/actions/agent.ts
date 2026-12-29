@@ -7,6 +7,7 @@ import { getCurrentUser, isApprovedAgent } from "@/lib/auth";
 import { saveImage } from "@/lib/uploads";
 import { isProCategory, normalizeUrl } from "@/lib/pro";
 import type { FormState } from "./auth";
+import { formatPhone, isValidUSPhone } from "@/lib/phone";
 
 const profile = z.object({
   displayName: z.string().trim().min(2).max(80),
@@ -15,7 +16,9 @@ const profile = z.object({
   companyCity: z.string().trim().max(80).optional(),
   licenseNumber: z.string().trim().max(60).optional(),
   licenseState: z.string().trim().max(30).optional(),
-  phone: z.string().trim().max(30).optional(),
+  phone: z.string().trim().max(20, "Enter a valid 10-digit phone number").optional()
+    .refine((v) => !v || isValidUSPhone(v), "Enter a valid 10-digit US phone number, e.g. (555) 555-5555")
+    .transform((v) => (v ? formatPhone(v) : v)),
   website: z.string().trim().max(200).optional(),
   bio: z.string().trim().max(1000).optional(),
   brokerageLeaderboard: z.literal("on").optional(),
