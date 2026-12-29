@@ -10,7 +10,7 @@ export default async function TextPlayers() {
     db.select({ n: sql<number>`count(*)::int` }).from(schema.users).where(and(eq(schema.users.smsConsent, true), eq(schema.users.disabled, false))),
     db.select().from(schema.emailLogs).where(like(schema.emailLogs.type, "SMS_%")).orderBy(desc(schema.emailLogs.createdAt)).limit(200),
   ]);
-  const app = (process.env.APP_URL || "https://www.pricerealestateright.com").replace(/\/$/, "");
+  const app = (process.env.APP_URL || "https://www.pricerealestateright.games").replace(/\/$/, "");
   return (
     <div className="space-y-6">
       <h1 className="text-2xl font-extrabold">Text Players</h1>
