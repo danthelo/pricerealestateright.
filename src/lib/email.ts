@@ -22,14 +22,14 @@ export const unsubUrl = (userId: string) => `${APP_URL}/unsubscribe?u=${encodeUR
 
 const esc = (s: string) => s.replace(/[&<>"']/g, (c) => ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c]!);
 
-const DEFAULT_FOOTER = `You're receiving this because you played a game on PriceRealEstateRight.com.<br/>
+const DEFAULT_FOOTER = `You're receiving this because you played a game on PriceRealEstateRight.games.<br/>
       Research comps on <a href="${process.env.NEXT_PUBLIC_MLS_SITE_URL}" style="color:#2563eb">our MLS site</a> and get a bonus guess next week.`;
 
 function layout(title: string, body: string, cta?: { label: string; href: string }, footer = DEFAULT_FOOTER) {
   return `<!doctype html><html><body style="margin:0;background:#f1f5f9;font-family:Arial,Helvetica,sans-serif;color:#0f172a">
   <table width="100%" cellpadding="0" cellspacing="0"><tr><td align="center" style="padding:24px 12px">
   <table width="560" cellpadding="0" cellspacing="0" style="max-width:560px;background:#fff;border-radius:12px;overflow:hidden">
-    <tr><td style="background:#0f2448;padding:18px 24px;color:#fff;font-size:20px;font-weight:bold">PriceRealEstate<span style="color:#22c55e">Right</span>.com</td></tr>
+    <tr><td style="background:#0f2448;padding:18px 24px;color:#fff;font-size:20px;font-weight:bold">PriceRealEstate<span style="color:#22c55e">Right</span>.games</td></tr>
     <tr><td style="padding:28px 24px">
       <h1 style="margin:0 0 16px;font-size:22px">${title}</h1>
       ${body}
@@ -122,7 +122,7 @@ export async function sendMarketingEmail(
   const body = esc(message).split(/\n{2,}/).map((p) => `<p style="line-height:1.6">${p.replace(/\n/g, "<br/>")}</p>`).join("");
   return deliver(recipients.map((r) => {
     const unsub = unsubUrl(r.id);
-    const footer = `You're receiving this because you signed up for news from PriceRealEstateRight.com.<br/>
+    const footer = `You're receiving this because you signed up for news from PriceRealEstateRight.games.<br/>
       <a href="${unsub}" style="color:#2563eb">Unsubscribe</a> from promotional emails.<br/>${esc(mailingAddress).replace(/\n/g, "<br/>")}`;
     return { to: r.email, type: "MARKETING", subject,
       headers: { "List-Unsubscribe": `<${unsub.replace("/unsubscribe?", "/api/unsubscribe?")}>`, "List-Unsubscribe-Post": "List-Unsubscribe=One-Click" },

@@ -125,7 +125,7 @@ export async function closeGame(gameId: string, finalPrice: number, opts: { send
 }
 
 // ---------- Text messages ----------
-const SITE = () => (process.env.APP_URL || "https://www.pricerealestateright.com").replace(/\/$/, "");
+const SITE = () => (process.env.APP_URL || "https://www.pricerealestateright.games").replace(/\/$/, "");
 const textable = (u: { smsConsent: boolean; disabled: boolean; phone: string | null }) => u.smsConsent && !u.disabled && !!u.phone;
 
 /** Winners who asked for a win text get one; players who asked for game updates get their result. */
