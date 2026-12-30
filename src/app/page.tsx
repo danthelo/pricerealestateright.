@@ -40,6 +40,19 @@ export default async function Home() {
 
       <section id="games" className="container-x mt-10 grid gap-8 lg:grid-cols-[1fr_320px]">
         <div>
+          {closed.length > 0 && (
+            <div className="mb-12">
+              <h2 className="h-section">Recent Results</h2>
+              <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
+                {closed.slice(0, 6).map((g) => (
+                  <Link key={g.id} href={`/games/${g.slug}`} className="card flex gap-3 overflow-hidden p-2 hover:ring-blue-300">
+                    {g.photos[0] && <img src={g.photos[0].url} alt="" className="h-20 w-24 rounded-lg object-cover" />}
+                    <div className="text-sm"><div className="font-semibold">{g.address}</div><div className="text-slate-500">{g.city}, {g.state}</div><div>Sold <b className="text-green-600">{money(g.finalSalePrice)}</b></div></div>
+                  </Link>
+                ))}
+              </div>
+            </div>
+          )}
           <div className="flex flex-wrap items-end justify-between gap-3">
             <div className="flex flex-wrap items-center gap-4">
               <h2 className="h-section">This Week&apos;s Active Games</h2>
@@ -63,19 +76,6 @@ export default async function Home() {
             </div>
           )}
 
-          {closed.length > 0 && (
-            <div className="mt-12">
-              <h2 className="h-section">Recent Results</h2>
-              <div className="mt-4 grid gap-4 sm:grid-cols-2 xl:grid-cols-3">
-                {closed.slice(0, 6).map((g) => (
-                  <Link key={g.id} href={`/games/${g.slug}`} className="card flex gap-3 overflow-hidden p-2 hover:ring-blue-300">
-                    {g.photos[0] && <img src={g.photos[0].url} alt="" className="h-20 w-24 rounded-lg object-cover" />}
-                    <div className="text-sm"><div className="font-semibold">{g.address}</div><div className="text-slate-500">{g.city}, {g.state}</div><div>Sold <b className="text-green-600">{money(g.finalSalePrice)}</b></div></div>
-                  </Link>
-                ))}
-              </div>
-            </div>
-          )}
         </div>
         <div className="lg:sticky lg:top-20 lg:self-start">
           <LeaderboardWidget pub={pub} agents={agents} annualPrize={settings.annualPrize}
